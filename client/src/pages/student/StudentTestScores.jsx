@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { FiBarChart2, FiCheckCircle, FiXCircle } from 'react-icons/fi';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 const StudentTestScores = () => {
     const [testScores, setTestScores] = useState([]);
     const [filters, setFilters] = useState({ subjects: [], testTypes: [] });
@@ -19,7 +21,7 @@ const StudentTestScores = () => {
     const fetchTestScores = async () => {
         try {
             const token = localStorage.getItem('token');
-            let url = 'http://localhost:5000/api/student/tests';
+            let url = `${API_URL}/student/tests`;
             const params = new URLSearchParams();
             if (selectedSubject) params.append('subject', selectedSubject);
             if (selectedTestType) params.append('testType', selectedTestType);
@@ -54,7 +56,7 @@ const StudentTestScores = () => {
         setIaLoading(true);
         try {
             const token = localStorage.getItem('token');
-            const response = await fetch('http://localhost:5000/api/student/ia-summary', {
+            const response = await fetch(`${API_URL}/student/ia-summary`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             const data = await response.json();

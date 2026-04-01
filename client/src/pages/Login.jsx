@@ -6,6 +6,8 @@ import { FaUserGraduate, FaUserEdit, FaUserFriends, FaUserTie, FaUserShield, FaC
 import { FiChevronDown, FiLogIn, FiHelpCircle, FiBook, FiShield, FiKey } from "react-icons/fi";
 import appLogo from '../assets/logo.svg';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 const Login = () => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
@@ -34,7 +36,7 @@ const Login = () => {
     useEffect(() => {
         const fetchCollegeInfo = async () => {
             try {
-                const response = await fetch('http://localhost:5000/api/college-detail/public');
+                const response = await fetch(`${API_URL}/college-detail/public`);
                 if (response.ok) {
                     const data = await response.json();
                     setCollegeInfo(data);

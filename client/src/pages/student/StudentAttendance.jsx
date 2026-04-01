@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { FiCheckCircle, FiXCircle } from 'react-icons/fi';
 import { FaExclamationTriangle } from 'react-icons/fa';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 const StudentAttendance = () => {
     const [attendanceSummary, setAttendanceSummary] = useState([]);
     const [selectedSubject, setSelectedSubject] = useState(null);
@@ -17,7 +19,7 @@ const StudentAttendance = () => {
     const fetchAttendanceSummary = async () => {
         try {
             const token = localStorage.getItem('token');
-            const response = await fetch('http://localhost:5000/api/student/attendance', {
+            const response = await fetch(`${API_URL}/student/attendance`, {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
@@ -39,7 +41,7 @@ const StudentAttendance = () => {
         setHistoryLoading(true);
         try {
             const token = localStorage.getItem('token');
-            const response = await fetch(`http://localhost:5000/api/student/attendance/${encodeURIComponent(subject)}`, {
+            const response = await fetch(`${API_URL}/student/attendance/${encodeURIComponent(subject)}`, {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }

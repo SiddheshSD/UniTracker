@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 const StudentLeaveRequests = () => {
     const [leaveRequests, setLeaveRequests] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -21,7 +23,7 @@ const StudentLeaveRequests = () => {
     const fetchLeaveRequests = async () => {
         try {
             const token = localStorage.getItem('token');
-            const response = await fetch('http://localhost:5000/api/student/leave-requests', {
+            const response = await fetch(`${API_URL}/student/leave-requests`, {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
@@ -47,7 +49,7 @@ const StudentLeaveRequests = () => {
 
         try {
             const token = localStorage.getItem('token');
-            const response = await fetch('http://localhost:5000/api/student/leave-requests', {
+            const response = await fetch(`${API_URL}/student/leave-requests`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const dotenv = require('dotenv');
+const path = require('path');
 dotenv.config();
 const app = express();
 // Middleware
@@ -39,6 +40,17 @@ app.use('/api/profile', require('./routes/profile'));
 app.get('/api/health', (req, res) => {
     res.json({ status: 'OK', message: 'UniTracker Server Running' });
 });
+
+// Serve React client in production
+if (process.env.NODE_ENV === 'production') {
+    app.use(express.static(path.join(__dirname, '../client/dist')));
+
+    // Catch-all: send back React's index.html for any non-API route
+    app.get('*', (req, res) => {
+        res.sendFile(path.join(__dirname, '../client/dist/index.html'));
+    });
+}
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);

@@ -5,6 +5,8 @@ import { FaExclamationTriangle } from 'react-icons/fa';
 import { BsEmojiSmile } from 'react-icons/bs';
 import DashboardAnnouncementsBanner from '../../components/DashboardAnnouncementsBanner';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 const StudentDashboard = () => {
     const { user } = useAuth();
     const [stats, setStats] = useState(null);
@@ -24,7 +26,7 @@ const StudentDashboard = () => {
     const fetchStats = async () => {
         try {
             const token = localStorage.getItem('token');
-            const response = await fetch('http://localhost:5000/api/student/stats', {
+            const response = await fetch(`${API_URL}/student/stats`, {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
